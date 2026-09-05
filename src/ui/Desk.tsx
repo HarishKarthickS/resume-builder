@@ -22,6 +22,12 @@ export function Desk() {
     saveResume(resume)
   }, [resume])
 
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('sample') === '1') {
+      setResume(cloneResume(SEED_RESUME))
+    }
+  }, [])
+
   const liveIssues = useMemo(() => validateResume(resume), [resume])
   const issueMap = useMemo(() => {
     return Object.fromEntries(liveIssues.map((issue) => [issue.path, issue.message]))
