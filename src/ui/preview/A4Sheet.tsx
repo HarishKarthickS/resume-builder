@@ -20,7 +20,6 @@ export function A4Sheet({ resume, pageRef }: Props) {
 
   return (
     <article className="sheet" ref={pageRef} aria-label="A4 resume preview">
-      <div className="sheet-rule" />
       {blank ? (
         <div className="sheet-empty">
           <p className="sheet-empty-kicker">No plot</p>
@@ -32,7 +31,6 @@ export function A4Sheet({ resume, pageRef }: Props) {
       ) : (
         <>
           <header className="letterhead">
-            <p className="brand-mark">Sheet 1 of 1 · personal plot</p>
             <h1>{named || 'Unnamed'}</h1>
             {identity.title.trim() ? <p className="role">{identity.title}</p> : null}
             {contactLine(resume) ? <p className="contact">{contactLine(resume)}</p> : null}
@@ -100,11 +98,6 @@ export function A4Sheet({ resume, pageRef }: Props) {
           )}
         </>
       )}
-      <footer className="title-block">
-        <span>resume-builder</span>
-        <span>A4 / 210×297</span>
-        <span>REV A</span>
-      </footer>
     </article>
   )
 }
