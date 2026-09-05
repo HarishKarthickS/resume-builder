@@ -18,7 +18,7 @@ export async function exportResumePdf(
     await document.fonts.ready
     const canvas = await html2canvas(page, {
       scale: 2,
-      backgroundColor: '#f7f1e4',
+      backgroundColor: '#ffffff',
       useCORS: true,
     })
     const image = canvas.toDataURL('image/png')
