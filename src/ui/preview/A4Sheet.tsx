@@ -23,16 +23,16 @@ export function A4Sheet({ resume, pageRef }: Props) {
       <div className="sheet-rule" />
       {blank ? (
         <div className="sheet-empty">
-          <p className="sheet-empty-kicker">Blank stock</p>
-          <p>No name yet. The letterhead is waiting.</p>
+          <p className="sheet-empty-kicker">No plot</p>
+          <p>Title block empty. Waiting for a name.</p>
           <p className="sheet-empty-note">
-            Fill the blotter on the left, or load the Jonah Hale sample to see a finished page.
+            Fill the drafting rail on the left, or load the Jonah Hale sample to see a finished plot.
           </p>
         </div>
       ) : (
         <>
           <header className="letterhead">
-            <p className="brand-mark">Personal sheet</p>
+            <p className="brand-mark">Sheet 1 of 1 · personal plot</p>
             <h1>{named || 'Unnamed'}</h1>
             {identity.title.trim() ? <p className="role">{identity.title}</p> : null}
             {contactLine(resume) ? <p className="contact">{contactLine(resume)}</p> : null}
@@ -40,7 +40,7 @@ export function A4Sheet({ resume, pageRef }: Props) {
 
           {summary.trim() ? (
             <section>
-              <h2>Note</h2>
+              <h2>Scope</h2>
               <p className="prose">{summary}</p>
             </section>
           ) : null}
@@ -74,7 +74,7 @@ export function A4Sheet({ resume, pageRef }: Props) {
 
           {education.some((row) => row.school.trim()) ? (
             <section>
-              <h2>School</h2>
+              <h2>Training</h2>
               {education.map((row) =>
                 row.school.trim() ? (
                   <div className="edu" key={row.id}>
@@ -90,16 +90,21 @@ export function A4Sheet({ resume, pageRef }: Props) {
 
           {skills.length > 0 ? (
             <section>
-              <h2>Tools</h2>
+              <h2>Specs</h2>
               <p className="tools">{skills.join('  ·  ')}</p>
             </section>
           ) : (
             !blank && (
-              <p className="sheet-soft">No tools listed. The margin on the right stays quiet.</p>
+              <p className="sheet-soft">No specs listed. The right margin stays unplotted.</p>
             )
           )}
         </>
       )}
+      <footer className="title-block">
+        <span>resume-builder</span>
+        <span>A4 / 210×297</span>
+        <span>REV A</span>
+      </footer>
     </article>
   )
 }

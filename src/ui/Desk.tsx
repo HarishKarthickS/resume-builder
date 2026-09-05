@@ -42,7 +42,7 @@ export function Desk() {
     }
     const page = pageRef.current
     if (!page) {
-      setExportError('The page is not on the desk yet. Wait a beat and try again.')
+      setExportError('The plot is not on the bed yet. Wait a beat and try again.')
       return
     }
     setExportBusy(true)
@@ -50,7 +50,7 @@ export function Desk() {
       const { exportResumePdf } = await import('./export/pdf.ts')
       await exportResumePdf(page, resume)
     } catch {
-      setExportError('The printer jammed. Try again, or use your browser print dialog on this sheet.')
+      setExportError('The plotter jammed. Try again, or use your browser print dialog on this sheet.')
     } finally {
       setExportBusy(false)
     }
@@ -71,10 +71,10 @@ export function Desk() {
     <div className="plot-room">
       <form className="draft-rail" onSubmit={(event) => event.preventDefault()}>
         <header className="mast">
-          <p className="mast-kicker">resume-builder / A4 / REV A</p>
-          <h1>A sheet of paper, not a template store.</h1>
+          <p className="mast-kicker">DWG 01 · resume-builder · A4</p>
+          <h1>Drafting rail / live plot</h1>
           <p className="mast-aside">
-            Left side is the blotter. Right side is A4. What you type is what prints.
+            Sidebar is the revision table. Right side is the plotter bed. Coordinates you type plot 1:1.
           </p>
         </header>
 
@@ -82,13 +82,13 @@ export function Desk() {
 
           <div className="toolbar">
             <button type="button" className="solid" onClick={onExport} disabled={exportBusy}>
-              {exportBusy ? 'Inking the page…' : 'Download A4 PDF'}
+              {exportBusy ? 'Plotting A4…' : 'Plot A4 PDF'}
             </button>
             <button type="button" className="ghost" onClick={loadSample}>
               Load Jonah Hale
             </button>
             <button type="button" className="ghost" onClick={startBlank}>
-              Clear the sheet
+              New sheet
             </button>
           </div>
 
@@ -118,7 +118,7 @@ export function Desk() {
       </form>
 
       <aside className="plot-bed">
-        <p className="plot-label">Live A4</p>
+        <p className="plot-label">Plotter output · A4 · 210 × 297 mm</p>
         <div className="plot-frame">
           <A4Sheet resume={resume} pageRef={pageRef} />
         </div>

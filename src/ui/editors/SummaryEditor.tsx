@@ -6,8 +6,8 @@ type Props = {
 export function SummaryEditor({ summary, onChange }: Props) {
   return (
     <fieldset className="panel">
-      <legend>Opening paragraph</legend>
-      <p className="hint">Three or four sentences. Sound like a person, not a slogan.</p>
+      <legend>Scope note</legend>
+      <p className="hint">Three or four sentences. Field notes, not a slogan.</p>
       <label>
         Summary
         <textarea

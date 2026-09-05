@@ -36,21 +36,21 @@ export function ExperienceEditor({ jobs, issues, onChange }: Props) {
 
   return (
     <fieldset className="panel">
-      <legend>Work</legend>
-      <p className="hint">Newest first. One job, a few facts — not a diary.</p>
+      <legend>Work schedule</legend>
+      <p className="hint">Newest first. One posting, a few dimensions — not a diary.</p>
       {jobs.length === 0 ? (
-        <p className="empty-inline">No workplaces yet. Add one when you have a story to tell.</p>
+        <p className="empty-inline">No postings yet. Add a layer when you have a site to show.</p>
       ) : null}
       {jobs.map((job, index) => (
         <article className="card" key={job.id}>
           <header className="card-head">
-            <span className="index">Job {index + 1}</span>
+            <span className="index">Layer {String(index + 1).padStart(2, '0')}</span>
             <button type="button" className="ghost" onClick={() => onChange(jobs.filter((row) => row.id !== job.id))}>
               Remove
             </button>
           </header>
           <label>
-            Workplace
+            Firm / site
             <input
               value={job.company}
               onChange={(event) => update(job.id, { company: event.target.value })}
@@ -89,7 +89,7 @@ export function ExperienceEditor({ jobs, issues, onChange }: Props) {
           </div>
           {job.bullets.map((line, bulletIndex) => (
             <label key={`${job.id}-b-${bulletIndex}`}>
-              {bulletIndex === 0 ? 'Notes' : `Note ${bulletIndex + 1}`}
+              {bulletIndex === 0 ? 'Callouts' : `Callout ${bulletIndex + 1}`}
               <input
                 value={line}
                 onChange={(event) => updateBullet(job.id, bulletIndex, event.target.value)}
@@ -102,12 +102,12 @@ export function ExperienceEditor({ jobs, issues, onChange }: Props) {
             className="ghost"
             onClick={() => update(job.id, { bullets: [...job.bullets, ''] })}
           >
-            Add a note
+            Add a callout
           </button>
         </article>
       ))}
       <button type="button" className="solid" onClick={() => onChange([...jobs, blankJob()])}>
-        Add a workplace
+        Add a posting
       </button>
     </fieldset>
   )
