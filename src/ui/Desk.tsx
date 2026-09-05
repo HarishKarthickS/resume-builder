@@ -42,7 +42,7 @@ export function Desk() {
     }
     const page = pageRef.current
     if (!page) {
-      setExportError('The plot is not on the bed yet. Wait a beat and try again.')
+      setExportError('The preview is not ready yet. Wait a moment and try again.')
       return
     }
     setExportBusy(true)
@@ -50,7 +50,7 @@ export function Desk() {
       const { exportResumePdf } = await import('./export/pdf.ts')
       await exportResumePdf(page, resume)
     } catch {
-      setExportError('The plotter jammed. Try again, or use your browser print dialog on this sheet.')
+      setExportError('Could not export the PDF. Try again, or use your browser print dialog.')
     } finally {
       setExportBusy(false)
     }
@@ -73,13 +73,13 @@ export function Desk() {
         <p className="brand">Resume</p>
         <div className="toolbar">
           <button type="button" className="solid" onClick={onExport} disabled={exportBusy}>
-            {exportBusy ? 'Plotting A4…' : 'Plot A4 PDF'}
+            {exportBusy ? 'Exporting…' : 'Download PDF'}
           </button>
           <button type="button" className="ghost" onClick={loadSample}>
-            Load Jonah Hale
+            Load sample
           </button>
           <button type="button" className="ghost" onClick={startBlank}>
-            New sheet
+            New resume
           </button>
         </div>
       </header>
@@ -87,10 +87,9 @@ export function Desk() {
       <div className="workspace">
         <form className="sections" onSubmit={(event) => event.preventDefault()}>
           <header className="mast">
-            <p className="mast-kicker">DWG 01 · resume-builder · A4</p>
-            <h1>Drafting rail / live plot</h1>
+            <h1>Sections</h1>
             <p className="mast-aside">
-              Sidebar is the revision table. Right side is the plotter bed. Coordinates you type plot 1:1.
+              Edit your details here. The A4 page in the center updates as you type.
             </p>
           </header>
 
@@ -122,7 +121,7 @@ export function Desk() {
         </form>
 
         <aside className="canvas">
-          <p className="canvas-label">Plotter output · A4 · 210 × 297 mm</p>
+          <p className="canvas-label">A4 preview</p>
           <div className="page-frame">
             <A4Sheet resume={resume} pageRef={pageRef} />
           </div>

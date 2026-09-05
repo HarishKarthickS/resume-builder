@@ -51,7 +51,7 @@ export function canExportPdf(resume: Resume): FieldIssue[] {
   if (!resume.identity.name.trim()) {
     issues.unshift({
       path: 'identity.name',
-      message: 'Put a name on the letterhead before printing.',
+      message: 'Add a name before exporting a PDF.',
     })
   }
   return issues

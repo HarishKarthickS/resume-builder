@@ -6,15 +6,15 @@ type Props = {
 export function SummaryEditor({ summary, onChange }: Props) {
   return (
     <fieldset className="panel">
-      <legend>Scope note</legend>
-      <p className="hint">Three or four sentences. Field notes, not a slogan.</p>
+      <legend>Summary</legend>
+      <p className="hint">A short professional overview.</p>
       <label>
-        Summary
+        About
         <textarea
           rows={5}
           value={summary}
           onChange={(event) => onChange(event.target.value)}
-          placeholder="What you actually do, and for whom."
+          placeholder="What you do, and for whom."
         />
       </label>
     </fieldset>
