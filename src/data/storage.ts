@@ -47,14 +47,28 @@ function parseResume(raw: unknown): Resume | null {
   }
 }
 
-export function loadResume(): Resume {
+export type LoadResult = {
+  resume: Resume
+  warning: string | null
+}
+
+export function loadResume(): LoadResult {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
-    if (!stored) return emptyResume()
+    if (!stored) return { resume: emptyResume(), warning: null }
     const parsed = parseResume(JSON.parse(stored) as unknown)
-    return parsed ?? emptyResume()
+    if (!parsed) {
+      return {
+        resume: emptyResume(),
+        warning: 'The saved draft was unreadable, so the sheet was cleared.',
+      }
+    }
+    return { resume: parsed, warning: null }
   } catch {
-    return emptyResume()
+    return {
+      resume: emptyResume(),
+      warning: 'The saved draft was unreadable, so the sheet was cleared.',
+    }
   }
 }
 

@@ -1,19 +1,20 @@
-import { ExperienceEditor } from './editors/ExperienceEditor.tsx'
-import { EducationEditor } from './editors/EducationEditor.tsx'
-import { IdentityEditor } from './editors/IdentityEditor.tsx'
-import { SkillsEditor } from './editors/SkillsEditor.tsx'
-import { SummaryEditor } from './editors/SummaryEditor.tsx'
-import { A4Sheet } from './preview/A4Sheet.tsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SEED_RESUME } from '../data/seed.ts'
 import { clearStoredResume, loadResume, saveResume } from '../data/storage.ts'
 import { cloneResume, emptyResume, type Resume } from '../domain/resume.ts'
 import { canExportPdf, validateResume } from '../domain/validate.ts'
-import { exportResumePdf } from './export/pdf.ts'
+import { ErrorBanner } from './chrome/ErrorBanner.tsx'
+import { EducationEditor } from './editors/EducationEditor.tsx'
+import { ExperienceEditor } from './editors/ExperienceEditor.tsx'
+import { IdentityEditor } from './editors/IdentityEditor.tsx'
+import { SkillsEditor } from './editors/SkillsEditor.tsx'
+import { SummaryEditor } from './editors/SummaryEditor.tsx'
+import { A4Sheet } from './preview/A4Sheet.tsx'
 
 export function Desk() {
-  const [resume, setResume] = useState<Resume>(() => loadResume())
-  const [exportError, setExportError] = useState<string | null>(null)
+  const [snapshot] = useState(loadResume)
+  const [resume, setResume] = useState<Resume>(snapshot.resume)
+  const [exportError, setExportError] = useState<string | null>(snapshot.warning)
   const [exportBusy, setExportBusy] = useState(false)
   const pageRef = useRef<HTMLElement>(null)
 
@@ -40,6 +41,7 @@ export function Desk() {
     }
     setExportBusy(true)
     try {
+      const { exportResumePdf } = await import('./export/pdf.ts')
       await exportResumePdf(page, resume)
     } catch {
       setExportError('The printer jammed. Try again, or use your browser print dialog on this sheet.')
@@ -73,11 +75,7 @@ export function Desk() {
 
       <div className="workbench">
         <form className="blotter" onSubmit={(event) => event.preventDefault()}>
-          {exportError ? (
-            <div className="banner" role="alert">
-              {exportError}
-            </div>
-          ) : null}
+          {exportError ? <ErrorBanner message={exportError} /> : null}
 
           <div className="toolbar">
             <button type="button" className="solid" onClick={onExport} disabled={exportBusy}>
