@@ -68,20 +68,17 @@ export function Desk() {
   }
 
   return (
-    <div className="desk">
-      <header className="mast">
-        <div>
-          <p className="mast-kicker">resume-builder</p>
+    <div className="plot-room">
+      <form className="draft-rail" onSubmit={(event) => event.preventDefault()}>
+        <header className="mast">
+          <p className="mast-kicker">resume-builder / A4 / REV A</p>
           <h1>A sheet of paper, not a template store.</h1>
-        </div>
-        <p className="mast-aside">
-          Left side is the blotter. Right side is A4. What you type is what prints.
-        </p>
-      </header>
+          <p className="mast-aside">
+            Left side is the blotter. Right side is A4. What you type is what prints.
+          </p>
+        </header>
 
-      <div className="workbench">
-        <form className="blotter" onSubmit={(event) => event.preventDefault()}>
-          {exportError ? <ErrorBanner message={exportError} /> : null}
+        {exportError ? <ErrorBanner message={exportError} /> : null}
 
           <div className="toolbar">
             <button type="button" className="solid" onClick={onExport} disabled={exportBusy}>
@@ -118,15 +115,14 @@ export function Desk() {
             skills={resume.skills}
             onChange={(skills) => setResume({ ...resume, skills })}
           />
-        </form>
+      </form>
 
-        <aside className="easel">
-          <p className="easel-label">Live A4</p>
-          <div className="easel-frame">
-            <A4Sheet resume={resume} pageRef={pageRef} />
-          </div>
-        </aside>
-      </div>
+      <aside className="plot-bed">
+        <p className="plot-label">Live A4</p>
+        <div className="plot-frame">
+          <A4Sheet resume={resume} pageRef={pageRef} />
+        </div>
+      </aside>
     </div>
   )
 }
