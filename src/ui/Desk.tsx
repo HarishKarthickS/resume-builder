@@ -68,29 +68,33 @@ export function Desk() {
   }
 
   return (
-    <div className="plot-room">
-      <form className="draft-rail" onSubmit={(event) => event.preventDefault()}>
-        <header className="mast">
-          <p className="mast-kicker">DWG 01 · resume-builder · A4</p>
-          <h1>Drafting rail / live plot</h1>
-          <p className="mast-aside">
-            Sidebar is the revision table. Right side is the plotter bed. Coordinates you type plot 1:1.
-          </p>
-        </header>
+    <div className="builder">
+      <header className="topbar">
+        <p className="brand">Resume</p>
+        <div className="toolbar">
+          <button type="button" className="solid" onClick={onExport} disabled={exportBusy}>
+            {exportBusy ? 'Plotting A4…' : 'Plot A4 PDF'}
+          </button>
+          <button type="button" className="ghost" onClick={loadSample}>
+            Load Jonah Hale
+          </button>
+          <button type="button" className="ghost" onClick={startBlank}>
+            New sheet
+          </button>
+        </div>
+      </header>
 
-        {exportError ? <ErrorBanner message={exportError} /> : null}
+      <div className="workspace">
+        <form className="sections" onSubmit={(event) => event.preventDefault()}>
+          <header className="mast">
+            <p className="mast-kicker">DWG 01 · resume-builder · A4</p>
+            <h1>Drafting rail / live plot</h1>
+            <p className="mast-aside">
+              Sidebar is the revision table. Right side is the plotter bed. Coordinates you type plot 1:1.
+            </p>
+          </header>
 
-          <div className="toolbar">
-            <button type="button" className="solid" onClick={onExport} disabled={exportBusy}>
-              {exportBusy ? 'Plotting A4…' : 'Plot A4 PDF'}
-            </button>
-            <button type="button" className="ghost" onClick={loadSample}>
-              Load Jonah Hale
-            </button>
-            <button type="button" className="ghost" onClick={startBlank}>
-              New sheet
-            </button>
-          </div>
+          {exportError ? <ErrorBanner message={exportError} /> : null}
 
           <IdentityEditor
             identity={resume.identity}
@@ -115,14 +119,15 @@ export function Desk() {
             skills={resume.skills}
             onChange={(skills) => setResume({ ...resume, skills })}
           />
-      </form>
+        </form>
 
-      <aside className="plot-bed">
-        <p className="plot-label">Plotter output · A4 · 210 × 297 mm</p>
-        <div className="plot-frame">
-          <A4Sheet resume={resume} pageRef={pageRef} />
-        </div>
-      </aside>
+        <aside className="canvas">
+          <p className="canvas-label">Plotter output · A4 · 210 × 297 mm</p>
+          <div className="page-frame">
+            <A4Sheet resume={resume} pageRef={pageRef} />
+          </div>
+        </aside>
+      </div>
     </div>
   )
 }
