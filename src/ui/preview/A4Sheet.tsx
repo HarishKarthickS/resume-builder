@@ -22,10 +22,9 @@ export function A4Sheet({ resume, pageRef }: Props) {
     <article className="sheet" ref={pageRef} aria-label="A4 resume preview">
       {blank ? (
         <div className="sheet-empty">
-          <p className="sheet-empty-kicker">No plot</p>
-          <p>Title block empty. Waiting for a name.</p>
+          <p>Your resume</p>
           <p className="sheet-empty-note">
-            Fill the drafting rail on the left, or load the Jonah Hale sample to see a finished plot.
+            Fill in the sections on the left, or load the sample to see a finished page.
           </p>
         </div>
       ) : (
@@ -38,24 +37,24 @@ export function A4Sheet({ resume, pageRef }: Props) {
 
           {summary.trim() ? (
             <section>
-              <h2>Scope</h2>
+              <h2>Summary</h2>
               <p className="prose">{summary}</p>
             </section>
           ) : null}
 
           {experience.some((job) => job.company.trim() || job.role.trim()) ? (
             <section>
-              <h2>Work</h2>
+              <h2>Experience</h2>
               {experience.map((job) =>
                 job.company.trim() || job.role.trim() ? (
                   <div className="job" key={job.id}>
                     <div className="job-top">
-                      <strong>{job.role.trim() || 'Role untitled'}</strong>
+                      <strong>{job.role.trim() || 'Untitled role'}</strong>
                       <span>
                         {[job.start.trim(), job.end.trim()].filter(Boolean).join(' – ')}
                       </span>
                     </div>
-                    <p className="employer">{job.company.trim() || 'Workplace untitled'}</p>
+                    <p className="employer">{job.company.trim() || 'Untitled company'}</p>
                     <ul>
                       {job.bullets
                         .map((line) => line.trim())
@@ -72,7 +71,7 @@ export function A4Sheet({ resume, pageRef }: Props) {
 
           {education.some((row) => row.school.trim()) ? (
             <section>
-              <h2>Training</h2>
+              <h2>Education</h2>
               {education.map((row) =>
                 row.school.trim() ? (
                   <div className="edu" key={row.id}>
@@ -88,13 +87,11 @@ export function A4Sheet({ resume, pageRef }: Props) {
 
           {skills.length > 0 ? (
             <section>
-              <h2>Specs</h2>
+              <h2>Skills</h2>
               <p className="tools">{skills.join('  ·  ')}</p>
             </section>
           ) : (
-            !blank && (
-              <p className="sheet-soft">No specs listed. The right margin stays unplotted.</p>
-            )
+            !blank && <p className="sheet-soft">No skills listed yet.</p>
           )}
         </>
       )}

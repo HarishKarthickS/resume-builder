@@ -18,15 +18,15 @@ export function EducationEditor({ schools, issues, onChange }: Props) {
 
   return (
     <fieldset className="panel">
-      <legend>Training</legend>
-      <p className="hint">Skip the GPA. Keep the campus and the year.</p>
+      <legend>Education</legend>
+      <p className="hint">School, credential, and year.</p>
       {schools.length === 0 ? (
-        <p className="empty-inline">No campuses listed. Fine if the work schedule speaks first.</p>
+        <p className="empty-inline">No schools listed yet.</p>
       ) : null}
       {schools.map((row, index) => (
         <article className="card" key={row.id}>
           <header className="card-head">
-            <span className="index">REV {String(index + 1).padStart(2, '0')}</span>
+            <span className="index">School {index + 1}</span>
             <button
               type="button"
               className="ghost"
@@ -68,7 +68,7 @@ export function EducationEditor({ schools, issues, onChange }: Props) {
         </article>
       ))}
       <button type="button" className="solid" onClick={() => onChange([...schools, blankSchool()])}>
-        Add a campus
+        Add a school
       </button>
     </fieldset>
   )

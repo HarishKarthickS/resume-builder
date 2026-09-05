@@ -13,8 +13,8 @@ export function IdentityEditor({ identity, emailIssue, onChange }: Props) {
 
   return (
     <fieldset className="panel">
-      <legend>Title block</legend>
-      <p className="hint">Owner, role, and site. This stamps the top of the plot.</p>
+      <legend>Personal</legend>
+      <p className="hint">Name, title, and how to reach you.</p>
       <label>
         Name
         <input
@@ -25,7 +25,7 @@ export function IdentityEditor({ identity, emailIssue, onChange }: Props) {
         />
       </label>
       <label>
-        Discipline / title
+        Title
         <input
           value={identity.title}
           onChange={(event) => patch({ title: event.target.value })}
@@ -34,7 +34,7 @@ export function IdentityEditor({ identity, emailIssue, onChange }: Props) {
       </label>
       <div className="row">
         <label>
-          City
+          Location
           <input
             value={identity.location}
             onChange={(event) => patch({ location: event.target.value })}

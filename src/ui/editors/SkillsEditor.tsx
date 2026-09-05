@@ -21,10 +21,10 @@ export function SkillsEditor({ skills, onChange }: Props) {
 
   return (
     <fieldset className="panel">
-      <legend>Spec list</legend>
-      <p className="hint">Short nouns. Tags a hiring manager can picture.</p>
+      <legend>Skills</legend>
+      <p className="hint">Short labels a hiring manager can scan.</p>
       {skills.length === 0 ? (
-        <p className="empty-inline">No specs plotted. Add one tag at a time.</p>
+        <p className="empty-inline">No skills yet. Add one at a time.</p>
       ) : (
         <ul className="chips">
           {skills.map((skill) => (
@@ -44,7 +44,7 @@ export function SkillsEditor({ skills, onChange }: Props) {
       )}
       <div className="row">
         <label className="grow">
-          Add a spec
+          Add a skill
           <input
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
