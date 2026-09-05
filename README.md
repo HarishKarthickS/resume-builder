@@ -1,6 +1,6 @@
 # resume-builder
 
-A local resume desk: type on the drafting rail, watch an A4 plot update, export a PDF. There are no templates, accounts, or theme marketplaces.
+A local resume editor: fill in sections on the left, watch an A4 page in the center, export a PDF. There are no templates, accounts, or theme marketplaces.
 
 ## Run it
 
@@ -9,11 +9,11 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (usually `http://localhost:5173/`). You should see a blueprint-blue CAD table: cyan grid, a drafting sidebar on the left, and a white A4 plot on the right.
+Open the URL Vite prints (usually `http://localhost:5173/`). You should see a light gray canvas, a white section list on the left, a quiet toolbar, and a centered A4 page.
 
-- **Load Jonah Hale** fills a millworker’s resume so the sheet is not empty.
-- **Plot A4 PDF** plots that page. It refuses to print until the title block has a name.
-- Drafts stay in `localStorage`. **New sheet** wipes them.
+- **Load sample** fills Jonah Hale’s resume so the page is not empty.
+- **Download PDF** exports that page. It refuses until the resume has a name.
+- Drafts stay in `localStorage`. **New resume** wipes them.
 
 ```bash
 npm run build
@@ -22,14 +22,14 @@ npm run preview
 
 ## Look
 
-The UI is a CAD plot on vellum: Overpass labels, Inconsolata fields, blueprint `#0b3d91`, white plot, cyan construction grid. The A4 preview is plotter output, not a cream letter on oak.
+The UI follows a FlowCV-style editor: IBM Plex Sans for chrome, Source Serif 4 for the name on the page, navy type on a white sheet, light gray canvas. No CAD grid.
 
 ## Layout of the code
 
 - `src/domain` — resume shape, ids, export rules
 - `src/data` — Jonah Hale seed and local draft storage
-- `src/ui` — drafting-rail editors, A4 plot preview, PDF export
+- `src/ui` — section editors, A4 preview, PDF export
 
 ## Screenshot
 
-![Drafting rail and live A4 plot](docs/desk.png)
+![Sections on the left and a live A4 page](docs/desk.png)
