@@ -22,7 +22,7 @@ npm run preview
 
 ## Look
 
-The UI follows a FlowCV-style editor: IBM Plex Sans for chrome, Source Serif 4 for the name on the page, navy type on a white sheet, light gray canvas. No CAD grid.
+The editor keeps section inputs beside a live A4 preview. Drafts are stored locally and the preview can be exported as a PDF.
 
 ## Layout of the code
 
